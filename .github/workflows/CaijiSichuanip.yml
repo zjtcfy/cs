@@ -179,19 +179,9 @@ jobs:
           cp -r txt dist/
           # 把根目录的good_xxx.txt也复制进dist根目录
           cp good_*.txt dist/ 2>/dev/null || true
-
-          # ===== 从Secret ZBRIPT_PY / ZBRIPT_SH 生成脚本 =====
-          cat > CaijiSichuan_dianxin.py <<'EOF'
-          ${{ secrets.ZBRIPT_PY }}
-          EOF
-
-          cat > CaijiSichuan_dianxin.sh <<'EOF'
-          ${{ secrets.ZBRIPT_SH }}
-          EOF
-
-          # 复制生成好的脚本到dist上传CF
-          cp CaijiSichuan_dianxin.py dist/
-          cp CaijiSichuan_dianxin.sh dist/
+          # =========【新增：把py和sh脚本复制进dist】=========
+          cp CaijiSichuanip.py dist/
+          cp CaijiSichuanip.sh dist/
 
           # 生成ip目录浏览页面
           echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>IP文件列表</title></head><body><h3>IP文件列表</h3><ul>' > dist/ip/index.html
@@ -232,16 +222,6 @@ jobs:
             fi
           done
           echo '</ul></body></html>' >> dist/txt/index.html
-
-          # ==========新增 脚本文件写入首页index.html ==========
-          echo '<h3>脚本备份文件</h3><ul>' >> dist/index.html
-          for f in dist/*.py dist/*.sh; do
-          if [ -f "$f" ];then
-          fn=$(basename "$f")
-          echo "<li><a href=\"${fn}\">${fn}</a></li>" >> dist/index.html
-          fi
-          done
-          echo '</ul>' >> dist/index.html
 
           # 新版中间件：只有zubo.m3u使用BASIC，其他全部RAW账号
           echo "export async function onRequest({ request, next, env }) {" > dist/functions/_middleware.js
