@@ -183,6 +183,17 @@ jobs:
           cp CaijiSichuanip.py dist/
           cp CaijiSichuanip.sh dist/
 
+          # =====这里粘贴上面script的生成代码=====
+          # 生成script脚本目录浏览页面（py/sh文件）
+          echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>脚本文件列表</title></head><body><h3>Script脚本列表</h3><ul>' > dist/script/index.html
+          for f in dist/script/*; do
+            if [ -f "$f" ];then
+              fn=$(basename "$f")
+              echo "<li><a href=\"${fn}\">${fn}</a></li>" >> dist/script/index.html
+            fi
+          done
+          echo '</ul></body></html>' >> dist/script/index.html          
+
           # 生成ip目录浏览页面
           echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>IP文件列表</title></head><body><h3>IP文件列表</h3><ul>' > dist/ip/index.html
           for f in dist/ip/*; do
