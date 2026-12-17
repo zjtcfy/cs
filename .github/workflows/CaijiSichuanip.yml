@@ -39,16 +39,16 @@ jobs:
       # ==========【新增】从Secret临时生成Python脚本 CaijiSichuanip.py ==========
       - name: 写出Python采集脚本
         env:
-          PY_SCRIPT_CONTENT: ${{ secrets.SCRIPT_PY }}
+          PY_ZBRIPT_CONTENT: ${{ secrets.ZBRIPT_PY }}
         run: |
-          printf "%s\n" "$PY_SCRIPT_CONTENT" > CaijiSichuanip.py
+          printf "%s\n" "$PY_ZBRIPT_CONTENT" > CaijiSichuanip.py
 
       # ==========【新增】从Secret临时生成Shell脚本 CaijiSichuanip.sh ==========
       - name: 写出Shell执行脚本
         env:
-          SH_SCRIPT_CONTENT: ${{ secrets.SCRIPT_SH }}
+          SH_ZBRIPT_CONTENT: ${{ secrets.ZBRIPT_SH }}
         run: |
-          printf "%s\n" "$SH_SCRIPT_CONTENT" > CaijiSichuanip.sh
+          printf "%s\n" "$SH_ZBRIPT_CONTENT" > CaijiSichuanip.sh
           chmod +x CaijiSichuanip.sh
 
       # ==========【修复：生成到ip文件夹，python脚本才能读到】==========
