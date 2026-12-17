@@ -29,7 +29,7 @@ jobs:
       - name: 安装python依赖
         run: |
           pip install aiohttp
-          pip install -r requirements.txt
+
 
       # 提前创建脚本需要的目录
       - name: 创建输出目录
