@@ -41,18 +41,14 @@ jobs:
         env:
           PY_SCRIPT_CONTENT: ${{ secrets.SCRIPT_PY }}
         run: |
-          cat > CaijiSichuanip.py <<'EOF'
-$PY_SCRIPT_CONTENT
-EOF
+          printf "%s\n" "$PY_SCRIPT_CONTENT" > CaijiSichuanip.py
 
       # ==========【新增】从Secret临时生成Shell脚本 CaijiSichuanip.sh ==========
       - name: 写出Shell执行脚本
         env:
           SH_SCRIPT_CONTENT: ${{ secrets.SCRIPT_SH }}
         run: |
-          cat > CaijiSichuanip.sh <<'EOF'
-$SH_SCRIPT_CONTENT
-EOF
+          printf "%s\n" "$SH_SCRIPT_CONTENT" > CaijiSichuanip.sh
           chmod +x CaijiSichuanip.sh
 
       # ==========【修复：生成到ip文件夹，python脚本才能读到】==========
