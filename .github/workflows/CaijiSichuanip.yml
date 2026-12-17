@@ -181,19 +181,19 @@ jobs:
           cp good_*.txt dist/ 2>/dev/null || true
           
           # =========【新增：把py和sh脚本复制进dist】=========
-          mkdir -p dist/script
-          cp CaijiSichuanip.py dist/script/
-          cp CaijiSichuanip.sh dist/script/
+          mkdir -p dist/py
+          cp CaijiSichuanip.py dist/py/
+          cp CaijiSichuanip.sh dist/py/
 
-          # 生成script脚本目录浏览页面（py/sh文件）
-          echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>脚本文件列表</title></head><body><h3>Script脚本列表</h3><ul>' > dist/script/index.html
-          for f in dist/script/*; do
+          # 生成py和sh脚本目录浏览页面（py/sh文件）
+          echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>脚本文件列表</title></head><body><h3>py脚本列表</h3><ul>' > dist/py/index.html
+          for f in dist/py/*; do
             if [ -f "$f" ];then
               fn=$(basename "$f")
-              echo "<li><a href=\"${fn}\">${fn}</a></li>" >> dist/script/index.html
+              echo "<li><a href=\"${fn}\">${fn}</a></li>" >> dist/py/index.html
             fi
           done
-          echo '</ul></body></html>' >> dist/script/index.html
+          echo '</ul></body></html>' >> dist/py/index.html
 
           # 生成ip目录浏览页面
           echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>IP文件列表</title></head><body><h3>IP文件列表</h3><ul>' > dist/ip/index.html
