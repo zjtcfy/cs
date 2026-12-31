@@ -1,0 +1,12 @@
+name: Sichuan_dianxin
+on:
+  workflow_dispatch:
+  #schedule:
+  #  - cron: "40 16 * * *"
+jobs:
+  run_scan:
+    uses: zjtcfy/template/.github/workflows/reuse-scan.yml@main
+    with:
+      CITY: Sichuan
+      OPERATOR: dianxin
+    secrets: inherit
