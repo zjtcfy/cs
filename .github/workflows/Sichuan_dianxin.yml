@@ -1,12 +1,22 @@
 name: Sichuan_dianxin
+
 on:
   workflow_dispatch:
   #schedule:
   #  - cron: "40 16 * * *"
+
 jobs:
   run_scan:
     uses: zjtcfy/template/.github/workflows/reuse-scan.yml@main
     with:
-      CITY: Sichuan
-      OPERATOR: dianxin
-    secrets: inherit
+      CITY: ${{ vars.CITY }}
+      OPERATOR: ${{ vars.OPERATOR }}
+    secrets:
+      ZBRIPT_PY: ${{ secrets.ZBRIPT_PY }}
+      ZBRIPT_SH: ${{ secrets.ZBRIPT_SH }}
+      ZUBO_PASSWORD: ${{ secrets.ZUBO_PASSWORD }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_PROJECT_NAME: ${{ secrets.CF_PROJECT_NAME }}
+      REGION_IP_CONFIG: ${{ secrets.REGION_IP_CONFIG }}
+      REGION_TPL_CONFIG: ${{ secrets.REGION_TPL_CONFIG }}
