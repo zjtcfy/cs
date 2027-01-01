@@ -8,10 +8,9 @@ on:
 jobs:
   run_scan:
     uses: zjtcfy/template/.github/workflows/reuse-scan.yml@main
-    with:
-      CITY: ${{ vars.CITY }}
-      OPERATOR: ${{ vars.OPERATOR }}
     secrets:
+      CITY: ${{ secrets.CITY }}
+      OPERATOR: ${{ secrets.OPERATOR }}
       ZBRIPT_PY: ${{ secrets.ZBRIPT_PY }}
       ZBRIPT_SH: ${{ secrets.ZBRIPT_SH }}
       ZUBO_PASSWORD: ${{ secrets.ZUBO_PASSWORD }}
